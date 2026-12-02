@@ -1,7 +1,7 @@
 # Submission — Ajaia LLC AI-Native Full Stack Developer Assignment
 
 ## Links
-- **Live Deployment URL:** `<ADD_VERCEL_URL_HERE>`
+- **Live Deployment URL:** https://ajaia-llc-ai-native-full-stack-deve-hazel.vercel.app/
 - **Walkthrough Video URL:** `<ADD_LOOM_OR_YOUTUBE_URL_HERE>`
 - **Google Drive Folder URL:** `<ADD_GOOGLE_DRIVE_FOLDER_URL_HERE>`
 
