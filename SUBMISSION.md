@@ -2,7 +2,8 @@
 
 ## Links
 - **Live Deployment URL:** https://ajaia-llc-ai-native-full-stack-deve-hazel.vercel.app/
-- **Walkthrough Video URL:** `<ADD_LOOM_OR_YOUTUBE_URL_HERE>`
+- **GitHub Repository URL:** https://github.com/JohnMorte/Ajaia-LLC---AI-Native-Full-Stack-Developer-Assignment
+- **Walkthrough Video URL:** https://drive.google.com/file/d/1QUCQpqpjr4YYqIhJhwiKNaSbjo0k-yog/view?usp=sharing
 - **Google Drive Folder URL:** `<ADD_GOOGLE_DRIVE_FOLDER_URL_HERE>`
 
 ## Included Deliverables
