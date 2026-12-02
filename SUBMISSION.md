@@ -4,7 +4,7 @@
 - **Live Deployment URL:** https://ajaia-llc-ai-native-full-stack-deve-hazel.vercel.app/
 - **GitHub Repository URL:** https://github.com/JohnMorte/Ajaia-LLC---AI-Native-Full-Stack-Developer-Assignment
 - **Walkthrough Video URL:** https://drive.google.com/file/d/1QUCQpqpjr4YYqIhJhwiKNaSbjo0k-yog/view?usp=sharing
-- **Google Drive Folder URL:** `<ADD_GOOGLE_DRIVE_FOLDER_URL_HERE>`
+- **Google Drive Folder URL:** https://drive.google.com/drive/folders/12FBF4CePxtdFSLt3HCg63Zbd95vtVjGu
 
 ## Included Deliverables
 - **Source code:** Full Next.js + TypeScript + Prisma + Supabase application (`src/`, `prisma/`, `tests/`, config files)
