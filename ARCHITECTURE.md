@@ -29,7 +29,7 @@ Browser (Next.js App Router + React + Tiptap)
 - **`DocumentShare`**: composite primary key `(documentId, userId)` with `role` (`EDITOR` | `VIEWER`, default `EDITOR`) and cascading deletes
 
 ### Key Tradeoffs
-- **Single-repo Next.js App Router + Prisma + Supabase:** Eliminates CORS, separate backend deployment, and manual SQL migrations. Uses Supabase's transaction pooler (`DATABASE_URL`, port 6543, `connection_limit=1`) for serverless compatibility on Vercel and session pooler (`DIRECT_URL`, port 5432) for schema pushes.
+- **Single-repo Next.js App Router + Prisma + Supabase:** Eliminates CORS, separate backend deployment, and manual SQL migrations. Uses Supabase's transaction pooler (`DATABASE_URL`, port 6543, `connection_limit=5`) for serverless compatibility on Vercel and session pooler (`DIRECT_URL`, port 5432) for schema pushes.
 - **Debounced autosave (800ms) + explicit Save button:** Prevents excessive write traffic on every keystroke while giving users immediate feedback (`Saving...` / `Saved` / `Save failed`).
 - **Mocked auth instead of Supabase Auth + RLS:** Explicitly permitted by the prompt and saves 45+ minutes of auth/session boilerplate while still demonstrating HMAC-signed cookies and server-side authorization.
 

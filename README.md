@@ -48,7 +48,7 @@ cp .env.example .env
 ```
 
 Required variables:
-- `DATABASE_URL`: Supabase transaction-mode pooler URL (port `6543`, with `?pgbouncer=true&connection_limit=1`)
+- `DATABASE_URL`: Supabase transaction-mode pooler URL (port `6543`, with `?pgbouncer=true&connection_limit=5`)
 - `DIRECT_URL`: Supabase session-mode pooler URL (port `5432`, used by Prisma schema commands)
 - `SESSION_SECRET`: Random string (16+ chars) used to HMAC-sign the session cookie
 
