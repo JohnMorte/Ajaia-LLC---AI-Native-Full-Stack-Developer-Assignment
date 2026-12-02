@@ -238,7 +238,7 @@ export function DashboardClient({
                       </>
                     )}
                   </div>
-                  <div className="text-xs text-slate-400 mt-1">
+                  <div className="text-xs text-slate-400 mt-1" suppressHydrationWarning>
                     Updated {new Date(doc.updatedAt).toLocaleString()}
                   </div>
                 </Link>
