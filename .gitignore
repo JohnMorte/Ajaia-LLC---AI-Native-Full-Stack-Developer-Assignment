@@ -1,0 +1,16 @@
+# env
+.env
+.env*.local
+
+# deps / build
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# misc
+.DS_Store
+*.log
+.vercel
+demo-recordings/*.mp4
