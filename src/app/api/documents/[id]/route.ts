@@ -42,21 +42,25 @@ export async function PATCH(req: Request, { params }: Ctx) {
       select: { id: true, title: true, content: true, updatedAt: true },
     });
 
-    // Save a throttled version snapshot (at most once per minute) so users can restore history.
-    const latest = await prisma.documentVersion.findFirst({
-      where: { documentId: id },
-      orderBy: { createdAt: "desc" },
-      select: { createdAt: true },
-    });
-    if (shouldCreateAutoSnapshot(latest?.createdAt ?? null)) {
-      await prisma.documentVersion.create({
-        data: {
-          documentId: id,
-          title: updated.title,
-          content: updated.content as Prisma.InputJsonValue,
-          authorId: user.id,
-        },
+    // Save a throttled version snapshot (at most once per minute) without ever blocking/failing the save.
+    try {
+      const latest = await prisma.documentVersion.findFirst({
+        where: { documentId: id },
+        orderBy: { createdAt: "desc" },
+        select: { createdAt: true },
       });
+      if (shouldCreateAutoSnapshot(latest?.createdAt ?? null)) {
+        await prisma.documentVersion.create({
+          data: {
+            documentId: id,
+            title: updated.title,
+            content: updated.content as Prisma.InputJsonValue,
+            authorId: user.id,
+          },
+        });
+      }
+    } catch (snapErr) {
+      console.error("Auto-snapshot skipped:", snapErr);
     }
 
     return NextResponse.json({ id: updated.id, title: updated.title, updatedAt: updated.updatedAt });

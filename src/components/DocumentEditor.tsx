@@ -48,10 +48,19 @@ export function DocumentEditor({
   const titleRef = useRef(title);
   titleRef.current = title;
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inFlightRef = useRef(false);
+  const queuedSaveRef = useRef<{ title: string; content: unknown } | null>(null);
 
   const persist = useCallback(
     async (nextTitle: string, nextContent: unknown) => {
       if (!canEdit) return;
+      // Serialize saves so rapid typing never piles up concurrent PATCH requests.
+      if (inFlightRef.current) {
+        queuedSaveRef.current = { title: nextTitle, content: nextContent };
+        return;
+      }
+
+      inFlightRef.current = true;
       const cleanTitle = nextTitle.trim() || "Untitled document";
       setSaveState("saving");
       setSaveError(null);
@@ -69,6 +78,13 @@ export function DocumentEditor({
       } catch (err) {
         setSaveState("error");
         setSaveError(err instanceof Error ? err.message : "Failed to save");
+      } finally {
+        inFlightRef.current = false;
+        const next = queuedSaveRef.current;
+        if (next) {
+          queuedSaveRef.current = null;
+          void persist(next.title, next.content);
+        }
       }
     },
     [doc.id, canEdit],
@@ -89,7 +105,7 @@ export function DocumentEditor({
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => {
         persist(titleRef.current, ed.getJSON());
-      }, 800);
+      }, 1200);
     },
   });
 

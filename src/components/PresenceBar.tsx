@@ -36,25 +36,31 @@ export function PresenceBar({
 
   useEffect(() => {
     let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
 
     async function ping() {
-      try {
-        const res = await fetch(`/api/documents/${documentId}/presence`, { method: "POST" });
-        if (!res.ok || cancelled) return;
-        const data = await res.json();
-        if (!cancelled && Array.isArray(data.activeUsers)) {
-          setActive(data.activeUsers);
+      if (!document.hidden) {
+        try {
+          const res = await fetch(`/api/documents/${documentId}/presence`, { method: "POST" });
+          if (res.ok && !cancelled) {
+            const data = await res.json();
+            if (!cancelled && Array.isArray(data.activeUsers)) {
+              setActive(data.activeUsers);
+            }
+          }
+        } catch {
+          // Ignore transient network errors on heartbeat
         }
-      } catch {
-        // Ignore transient network errors on heartbeat
+      }
+      if (!cancelled) {
+        timer = setTimeout(ping, 20_000);
       }
     }
 
     ping();
-    const interval = setInterval(ping, 8000);
     return () => {
       cancelled = true;
-      clearInterval(interval);
+      if (timer) clearTimeout(timer);
     };
   }, [documentId]);
 
